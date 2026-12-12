@@ -12,11 +12,13 @@ LINE = 'Your session has expired. Your unsaved work has been promoted to legend 
 
 def main():
     print(LINE)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if out_dir:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    try:
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
             f.write(LINE + "\n")
+    except OSError:
+        pass
 
 
 if __name__ == "__main__":
